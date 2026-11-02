@@ -1,0 +1,8 @@
+{
+  "nombre_de_la_tabla": "t_mx_master_financial_health",
+  "fecha_de_ejecucion": "2026-10-29",
+  "archivos_parquet": [
+    "part-00000-aabfea94-47fb-4fa8-af67-3830bdf0fbba-c000.snappy.parquet"
+  ],
+  "ruta": "/content/medallion-bbva/data/gold/t_mx_master_financial_health/fecha_ejecucion=2026-10-29"
+}

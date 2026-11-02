@@ -1,0 +1,2 @@
+# Solo para correr el pipeline PySpark en tu compu (necesita Java 17: java -version)
+pyspark>=3.5
