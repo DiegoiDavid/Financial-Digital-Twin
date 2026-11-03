@@ -20,7 +20,7 @@ medallion-bbva/
 ├── make_demo_data.py       # (opcional) datos de prueba para la app
 ├── requirements.txt        # app
 ├── requirements-pipeline.txt  # solo pipeline (pyspark)
-└── .env                    # tu llave 
+└── .env                    # llave 
 ```
 
 
