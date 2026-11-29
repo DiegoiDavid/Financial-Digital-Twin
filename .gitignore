@@ -7,3 +7,5 @@ cache/
 *.crc
 metastore_db/
 derby.log
+logs/
+.pytest_cache/

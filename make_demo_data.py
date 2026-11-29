@@ -14,7 +14,7 @@ OUT = Path(__file__).resolve().parent / "data" / "gold" / "t_mx_master_financial
 OUT.mkdir(parents=True, exist_ok=True)
 
 rng = np.random.default_rng(42)
-meses = pd.period_range("2025-10", periods=12, freq="M").astype(str)
+meses = pd.period_range("2025-01", periods=12, freq="M").astype(str)
 
 rows = []
 for u in range(1, 31):
@@ -23,7 +23,8 @@ for u in range(1, 31):
     gasto_pct = {"ahorrador": 0.60, "equilibrado": 0.85, "apretado": 1.05}[perfil]
     deuda_base = {"ahorrador": 0.10, "equilibrado": 0.30, "apretado": 0.70}[perfil]
     for m in meses:
-        if rng.random() < 0.08:  # algunos meses sin ingresos
+        p_sin = 0.75 if u > 27 else 0.05   # los últimos 3 usuarios quedan incompletos
+        if rng.random() < p_sin:
             ingresos = 0.0
         else:
             ingresos = round(base * rng.uniform(0.85, 1.15), 2)
@@ -31,7 +32,7 @@ for u in range(1, 31):
         ratio = round(deuda_base * 100 * rng.uniform(0.7, 1.3), 2)
         rows.append(
             dict(
-                id_usuario=f"U{u:03d}",
+                id_usuario=f"USR{u:04d}",
                 mes=m,
                 total_ingresos=ingresos,
                 total_egresos=egresos,

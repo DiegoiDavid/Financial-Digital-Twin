@@ -18,7 +18,7 @@ from google.genai import types
 load_dotenv()
 
 NAME = "Gemini"
-MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 
 
 def _client() -> genai.Client:
@@ -28,8 +28,10 @@ def _client() -> genai.Client:
             "Falta GOOGLE_API_KEY. Crea el archivo .env (copia .env.example) "
             "y pega tu llave de Google AI Studio."
         )
-    return genai.Client(api_key=key)
-
+    return genai.Client(
+        api_key=key,
+        http_options=types.HttpOptions(timeout=30_000),  # 30 s, en milisegundos
+    )
 
 def generate(system: str, prompt: str, temperature: float = 0.1, retries: int = 2) -> str:
     client = _client()
